@@ -15,7 +15,7 @@ LV24 VSC is RSCode under its own name, with our extensions built in. The fork ke
 
 ## Make a release
 
-Run the commands from the checkout root in Git Bash. The build itself needs the same tools as an upstream build, and `VSCODE_SRC` names the VS Code tree if it is not `upstream/`.
+Run the commands from the checkout root in Git Bash. The build itself needs the same tools as an upstream build and a checkout with LF line ends (`core.autocrlf=false`), and `VSCODE_SRC` names the VS Code tree if it is not `upstream/`.
 
 1. Branch from the upstream tag and take this folder along. `bun port/tools/lv24/brand.ts --check` first tells whether every place still fits.
 
@@ -60,6 +60,8 @@ Run the commands from the checkout root in Git Bash. The build itself needs the 
    bash port/tools/linux/smoke
    FIXTURE=../../tools/lv24/trial bash port/tools/linux/smoke
    ```
+
+The Rust tests know the new names too: `cargo test -p app -p config -p exthost --locked` in `native`. On Windows they need a `TEMP` with a lowercase drive letter (`d:\tmp`), as in upstream's `windows.yml`.
 
 ## When a new release does not fit
 
