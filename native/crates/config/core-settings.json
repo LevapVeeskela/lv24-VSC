@@ -68579,7 +68579,7 @@
 			"Sends OS level crash reports.",
 			"Disables all product telemetry."
 		],
-		"markdownDescription": "\nControls Code - OSS Dev telemetry, Microsoft extension telemetry, and participating third-party extension telemetry. Some third party extensions might not respect this setting. Consult the specific extension's documentation to be sure. Telemetry helps us better understand how Code - OSS Dev is performing, where improvements need to be made, and how features are being used. Read more about the [data we collect](https://aka.ms/vscode-telemetry). A full restart of the application is necessary for crash reporting changes to take effect.\n\n&nbsp;\n\nThe following table outlines the data sent with each setting:\n\n|       | Crash Reports | Error Telemetry | Usage Data |\n|:------|:-------------:|:---------------:|:----------:|\n| all   |       ✓       |        ✓        |     ✓      |\n| error |       ✓       |        ✓        |     -      |\n| crash |       ✓       |        -        |     -      |\n| off   |       -       |        -        |     -      |\n\n\n&nbsp;\n\n****Note:*** If this setting is 'off', no telemetry will be sent regardless of other telemetry settings. If this setting is set to anything except 'off' and telemetry is disabled with deprecated settings, no telemetry will be sent.*\n",
+		"markdownDescription": "\nControls LV24 VSC telemetry, Microsoft extension telemetry, and participating third-party extension telemetry. Some third party extensions might not respect this setting. Consult the specific extension's documentation to be sure. Telemetry helps us better understand how LV24 VSC is performing, where improvements need to be made, and how features are being used. Read more about the [data we collect](https://aka.ms/vscode-telemetry). A full restart of the application is necessary for crash reporting changes to take effect.\n\n&nbsp;\n\nThe following table outlines the data sent with each setting:\n\n|       | Crash Reports | Error Telemetry | Usage Data |\n|:------|:-------------:|:---------------:|:----------:|\n| all   |       ✓       |        ✓        |     ✓      |\n| error |       ✓       |        ✓        |     -      |\n| crash |       ✓       |        -        |     -      |\n| off   |       -       |        -        |     -      |\n\n\n&nbsp;\n\n****Note:*** If this setting is 'off', no telemetry will be sent regardless of other telemetry settings. If this setting is set to anything except 'off' and telemetry is disabled with deprecated settings, no telemetry will be sent.*\n",
 		"default": "all",
 		"restricted": true,
 		"scope": 1,
@@ -68648,7 +68648,7 @@
 	"telemetry.enableTelemetry": {
 		"deprecationMessage": "If this setting is false, no telemetry will be sent regardless of the new setting's value. Deprecated in favor of the telemetry.telemetryLevel setting.",
 		"type": "boolean",
-		"markdownDescription": "Enable diagnostic data to be collected. This helps us to better understand how Code - OSS Dev is performing and where improvements need to be made.",
+		"markdownDescription": "Enable diagnostic data to be collected. This helps us to better understand how LV24 VSC is performing and where improvements need to be made.",
 		"default": true,
 		"restricted": true,
 		"markdownDeprecationMessage": "If this setting is false, no telemetry will be sent regardless of the new setting's value. Deprecated in favor of the `#telemetry.telemetryLevel#` setting.",

@@ -5,7 +5,7 @@ use std::path::Path;
 use serde_json::{Map, Value};
 
 /// base/common/policy.ts `LINUX_SYSTEM_POLICY_FILE_PATH`.
-pub const WATCHED_PATH: &str = "/etc/vscode/policy.json";
+pub const WATCHED_PATH: &str = "/etc/lv24vsc/policy.json";
 
 /// FilePolicyService `read()`: the file's object, empty when the file is missing; any other failure is logged.
 pub(super) fn read_policy_file(path: &Path) -> Map<String, Value> {

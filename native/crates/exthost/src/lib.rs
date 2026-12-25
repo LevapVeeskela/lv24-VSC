@@ -142,7 +142,7 @@ fn bundled_runtime_paths(exe: &Path, file: &str) -> Vec<PathBuf> {
     let dir = exe.parent();
     let mut paths = Vec::new();
     if cfg!(target_os = "macos")
-        && exe.ends_with("Contents/MacOS/rscode")
+        && exe.ends_with("Contents/MacOS/lv24vsc")
         && let Some(contents) = dir.and_then(Path::parent)
     {
         paths.push(contents.join("Resources").join(file));
@@ -263,7 +263,7 @@ fn pick_runtime(runtime: Runtime, bun: &Path, node: &Path) -> anyhow::Result<Run
         }
         BunCheck::CannotRun(message) => {
             let (major, minor, _) = MIN_NODE_VERSION;
-            Err(anyhow::anyhow!("{message}. If this CPU cannot run Bun (it needs x86-64-v2), put Node {major}.{minor} or newer on PATH, which RSCode then uses, or start RSCode with --node"))
+            Err(anyhow::anyhow!("{message}. If this CPU cannot run Bun (it needs x86-64-v2), put Node {major}.{minor} or newer on PATH, which LV24 VSC then uses, or start LV24 VSC with --node"))
         }
     }
 }
@@ -1063,7 +1063,7 @@ mod tests {
     /// still keeps bun beside rscode must keep working.
     #[test]
     fn a_bundled_runtime_is_found_in_resources_before_macos() {
-        let exe = Path::new("/Applications/RSCode.app/Contents/MacOS/rscode");
+        let exe = Path::new("/Applications/RSCode.app/Contents/MacOS/lv24vsc");
         let paths = bundled_runtime_paths(exe, "bun");
         if cfg!(target_os = "macos") {
             assert_eq!(paths, vec![

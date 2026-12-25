@@ -23,6 +23,20 @@ fn finds_the_three_editors() {
 }
 
 #[test]
+fn offers_rscode_and_leaves_its_folder_alone() {
+    let home = std::env::temp_dir().join(format!("app-settings-import-rscode-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&home);
+    std::fs::create_dir_all(home.join(".rscode/User")).unwrap();
+    std::fs::write(home.join(".rscode/User/settings.json"), r#"{ "editor.fontSize": 17 }"#).unwrap();
+    let sources = sources_in(&home, &home.join("app-data"));
+    let size = read(&sources[0]).settings["editor.fontSize"].clone();
+    let kept = home.join(".rscode/User/settings.json").is_file();
+    std::fs::remove_dir_all(&home).unwrap();
+    assert_eq!(sources.iter().map(|source| source.name).collect::<Vec<_>>(), ["RSCode"]);
+    assert_eq!((size, kept), (json!(17), true));
+}
+
+#[test]
 fn reads_vs_code_without_the_removed_features() {
     let import = read(&source("VS Code"));
     let keys: Vec<&str> = import.settings.keys().map(String::as_str).collect();

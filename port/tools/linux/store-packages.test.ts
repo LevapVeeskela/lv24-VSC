@@ -19,7 +19,7 @@ for (const insider of [false, true]) {
 			const script = join(import.meta.dir, 'store-packages');
 			await Bun.$`VSCODE_SRC=${dir} ${script} ${folder}`.quiet();
 			const version = displayVersion(product);
-			const base = join(dir, `RSCode-${version}-linux-${process.arch}`);
+			const base = join(dir, `LV24VSC-${version}-linux-${process.arch}`);
 			const file = 'resources/app/product.json';
 			expect(JSON.parse(readFileSync(join(folder, file), 'utf8'))).toEqual(product);
 			const snap = await Bun.$`unsquashfs -cat ${base}.snap meta/snap.yaml`.text();
@@ -30,7 +30,7 @@ for (const insider of [false, true]) {
 			const repo = join(dir, 'repo');
 			await Bun.$`ostree --repo=${repo} init --mode=archive`;
 			await Bun.$`flatpak build-import-bundle ${repo} ${base}.flatpak`.quiet();
-			const id = 'io.github.rokartur.rscode';
+			const id = 'by.lv24.vsc';
 			const arch = (await Bun.$`flatpak --default-arch`.text()).trim();
 			const ref = `app/${id}/${arch}/${branch}`;
 			const flatpak = await Bun.$`ostree --repo=${repo} cat ${ref} /files/lib/rscode/${file}`.json();

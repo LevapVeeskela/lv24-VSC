@@ -1,6 +1,6 @@
-//! @vscode/policy-watcher on Windows: a policy is a value under `Software\Policies\Microsoft\<win32RegValueName>`,
+//! @vscode/policy-watcher on Windows: a policy is a value under `Software\Policies\<BUNDLE_IDENTIFIER>`,
 //! `HKLM` before `HKCU` (group policy writes both), read as its definition type: a string, a DWORD or QWORD number, a
-//! DWORD boolean. The port's registry value name is its `nameShort`, as code.iss names it.
+//! DWORD boolean. The key is our own: `Microsoft` holds the policies of VS Code.
 
 use serde_json::Value;
 use windows_registry::{CURRENT_USER, LOCAL_MACHINE};
@@ -14,7 +14,7 @@ use super::Kind;
 pub const WATCHED_PATH: &str = r"Software\Policies";
 
 pub(super) fn read_policy(name: &str, kind: Kind) -> Option<Value> {
-    let path = format!(r"{WATCHED_PATH}\Microsoft\{}", crate::product::name_short());
+    let path = format!(r"{WATCHED_PATH}\{}", crate::policy::BUNDLE_IDENTIFIER);
     for root in [LOCAL_MACHINE, CURRENT_USER] {
         let Ok(key) = root.open(&path) else { continue };
         let value = match kind {
@@ -68,7 +68,7 @@ mod tests {
     /// A user policy under the product's key reads as its definition type; a missing one reads as none.
     #[test]
     fn user_policies_read_as_their_definition_type() {
-        let path = format!(r"{WATCHED_PATH}\Microsoft\{}", crate::product::name_short());
+        let path = format!(r"{WATCHED_PATH}\{}", crate::policy::BUNDLE_IDENTIFIER);
         let key = CURRENT_USER.create(&path).unwrap();
         key.set_string("PortTestString", "managed").unwrap();
         key.set_u32("PortTestFlag", 1).unwrap();

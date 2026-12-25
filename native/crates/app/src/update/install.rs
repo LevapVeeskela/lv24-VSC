@@ -106,11 +106,11 @@ pub fn verify_signature(candidate: &Path, installed: &Path) -> anyhow::Result<()
     Ok(())
 }
 
-/// The bundle id the port shipped as VSRustium, and the one it ships as since it was renamed RSCode.
-const RENAMED_BUNDLE_ID: (&str, &str) = ("com.rokartur.vsrustium", "com.rokartur.rscode");
+/// LV24 VSC has had one bundle id: no other one's successor is accepted.
+const RENAMED_BUNDLE_ID: (&str, &str) = ("by.lv24.vsc", "by.lv24.vsc");
 
-/// The bundle id and designated requirement a candidate must carry: the installed bundle's, except that a
-/// VSRustium install accepts its RSCode successor, still pinned to the same certificate and Team ID.
+/// The bundle id and designated requirement a candidate must carry: the installed bundle's, except for a
+/// renamed one (`RENAMED_BUNDLE_ID`), still pinned to the same certificate and Team ID.
 fn accepted_identity(identifier: &str, requirement: &str, candidate_identifier: &str) -> (String, String) {
     let (old, new) = RENAMED_BUNDLE_ID;
     if identifier != old || candidate_identifier != new {

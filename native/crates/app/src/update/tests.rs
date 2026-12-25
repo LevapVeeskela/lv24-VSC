@@ -326,7 +326,7 @@ fn an_update_found_on_linux_waits_and_download_opens_the_download_page(cx: &mut 
     assert_eq!(service.read_with(cx, |service, _| service.state().type_name()), "available for download");
     service.update(cx, |service, cx| service.download_update(true, cx));
     // port/product.json `downloadUrl`: the feed's archive would not upgrade a .deb, .rpm or AppImage install.
-    assert_eq!(cx.opened_url().as_deref(), Some("https://github.com/rokartur/rscode/releases/latest"));
+    assert_eq!(cx.opened_url().as_deref(), Some("https://github.com/LevapVeeskela/lv24-VSC/releases"));
     assert_eq!(service.read_with(cx, |service, _| service.state().type_name()), "idle");
 }
 
@@ -358,7 +358,7 @@ fn a_user_setup_install_downloads_the_setup_of_its_feed(cx: &mut gpui::TestAppCo
         std::thread::sleep(Duration::from_millis(50));
     }
     let State::Ready { app, .. } = service.read_with(cx, |service, _| service.state().clone()) else { panic!("not ready") };
-    assert_eq!(app, bundle.with_file_name("staging").join("RSCodeSetup-bbbb.exe"));
+    assert_eq!(app, bundle.with_file_name("staging").join("LV24 VSCSetup-bbbb.exe"));
     assert_eq!(std::fs::read_to_string(&app).unwrap(), setup);
     assert_eq!(paths.try_iter().collect::<Vec<_>>(), [format!("/latest/download/{platform}.json"), "/latest/download/RSCodeUserSetup.exe".to_owned()]);
 }

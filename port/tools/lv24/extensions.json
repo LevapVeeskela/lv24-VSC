@@ -1,0 +1,36 @@
+{
+	"extensions": [
+		{
+			"name": "lv24-conductor",
+			"publisher": "lv24",
+			"pending": "not released yet: build it, then run `extensions.ts pack`"
+		},
+		{
+			"name": "lv24-ferrum",
+			"publisher": "lv24",
+			"version": "0.1.0",
+			"source": "lv24-ferrum",
+			"sha256": "0cd4cedc2b66bc59e986360a7179843353103d93f0eb9b1115d13e2f67e0a032",
+			"files": {
+				"dist/extension.js": "62257a35cd343be5ec9dc632b37871cdae52d63e400fe618755d3b70beb66e30",
+				"language-configuration.json": "f2dcdf62784463749084f7ebb8af4e2216ea91c8cb77b7df414181eff03318ae",
+				"package.json": "b285301615166471e370c8727c3265821780e124219265279f4440c52b34bdc1",
+				"package.nls.json": "6a6bf33b37564be40c02b23ce94938e558654f7559f7db00807a2ada963b0795",
+				"package.nls.ru.json": "f25992ff83c0cf6cbbe829ab0bbb4ab94e37e30f621c98db4223f61ba1c2f713",
+				"syntaxes/bsl.tmLanguage.json": "d3cd707361b585989b4791adfeef4cab8de85306cb7cb713c967da05dccdfe81"
+			}
+		},
+		{
+			"name": "lv24-store",
+			"publisher": "lv24",
+			"version": "0.1.1",
+			"source": "lv24-store",
+			"sha256": "21bdaf120685bf9ec65faecedff9801baea93e8e1d101b51789d0d476402f9c2",
+			"files": {
+				"LICENSE": "527e02e4827afbf9055970ca1acf32c7ca50949730e73438fafd6f25f2bb6dec",
+				"dist/extension.js": "9b381f4d2172bbe968dba117677396c89ac141e217786c79b1d7e52513856942",
+				"package.json": "c4f3cd01295c01454bf8aa82810fa741447fdc9a2b6e37122e1e8ebcc73a554d"
+			}
+		}
+	]
+}

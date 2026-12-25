@@ -1,8 +1,8 @@
-RSCode 1.147.0
+LV24 VSC 1.147.0
 
-Usage: rscode chat [options] [prompt]
+Usage: lv24vsc chat [options] [prompt]
 
-To read from stdin, append '-' (e.g. 'ps aux | grep code | rscode chat <prompt> -')
+To read from stdin, append '-' (e.g. 'ps aux | grep code | lv24vsc chat <prompt> -')
 
 Options
   -m --mode <mode>        The mode to use for the chat

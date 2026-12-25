@@ -38,7 +38,7 @@ pub fn socket_path(user_data: &Path) -> PathBuf {
 fn unix_socket_path(user_data: &Path, version: &str, runtime: Option<&Path>) -> PathBuf {
     let name = unix_socket_name(version);
     match runtime {
-        Some(dir) => dir.join(format!("vscode-{}-{name}", socket_scope(user_data))),
+        Some(dir) => dir.join(format!("lv24vsc-{}-{name}", socket_scope(user_data))),
         None => user_data.join(name),
     }
 }
@@ -70,7 +70,7 @@ fn socket_scope(user_data: &Path) -> String {
 
 fn windows_pipe_name(user_data: &Path, version: &str) -> PathBuf {
     let scope = socket_scope(user_data);
-    PathBuf::from(format!(r"\\.\pipe\{scope}-{version}-main-sock"))
+    PathBuf::from(format!(r"\\.\pipe\lv24vsc-{scope}-{version}-main-sock"))
 }
 
 /// A second instance: true once the running one took the arguments. False when no instance listens (a stale socket is
@@ -190,7 +190,7 @@ mod tests {
     fn the_windows_pipe_is_named_from_the_user_data_hash_as_create_static_ipc_handle() {
         // Node: createHash('sha256').update('C:\\Users\\Ann\\AppData\\Roaming\\RSCode').digest('hex').substr(0, 8)
         let name = windows_pipe_name(Path::new(r"C:\Users\Ann\AppData\Roaming\RSCode"), "1.147.0");
-        assert_eq!(name, PathBuf::from(r"\\.\pipe\bce52311-1.147.0-main-sock"));
+        assert_eq!(name, PathBuf::from(r"\\.\pipe\lv24vsc-bce52311-1.147.0-main-sock"));
     }
 
     #[test]

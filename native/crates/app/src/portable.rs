@@ -67,7 +67,7 @@ fn default_data(exe: &Path, portable_name: Option<&str>, application_name: Optio
         return Some(exe.parent()?.join("data"));
     }
     let bundle = exe.parent()?.parent()?.parent()?;
-    let name = portable_name.map_or_else(|| format!("{}-portable-data", application_name.unwrap_or("rscode")), str::to_string);
+    let name = portable_name.map_or_else(|| format!("{}-portable-data", application_name.unwrap_or("lv24vsc")), str::to_string);
     Some(bundle.parent()?.join(name))
 }
 

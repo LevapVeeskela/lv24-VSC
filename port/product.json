@@ -1,15 +1,15 @@
 {
-	"nameShort": "RSCode",
-	"nameLong": "RSCode",
-	"applicationName": "rscode",
-	"dataFolderName": ".rscode",
-	"darwinBundleIdentifier": "com.rokartur.rscode",
-	"linuxDesktopName": "com.rokartur.rscode",
-	"linuxIconName": "rscode",
-	"urlProtocol": "rscode",
-	"updateUrl": "https://github.com/rokartur/rscode/releases",
-	"downloadUrl": "https://github.com/rokartur/rscode/releases/latest",
-	"releaseNotesUrl": "https://github.com/rokartur/rscode/releases",
+	"nameShort": "LV24 VSC",
+	"nameLong": "LV24 VSC",
+	"applicationName": "lv24vsc",
+	"dataFolderName": ".lv24vsc",
+	"darwinBundleIdentifier": "by.lv24.vsc",
+	"linuxDesktopName": "by.lv24.vsc",
+	"linuxIconName": "lv24vsc",
+	"urlProtocol": "lv24vsc",
+	"updateUrl": "",
+	"downloadUrl": "https://github.com/LevapVeeskela/lv24-VSC/releases",
+	"releaseNotesUrl": "https://github.com/LevapVeeskela/lv24-VSC/releases",
 	"release": 5,
 	"extensionEnabledApiProposals": {
 		"mrleemurray.theme-2026": [
@@ -446,5 +446,27 @@
 				"onLanguage"
 			]
 		}
-	]
+	],
+	"sharedDataFolderName": ".lv24vsc-shared",
+	"serverApplicationName": "lv24vsc-server",
+	"serverDataFolderName": ".lv24vsc-server",
+	"tunnelApplicationName": "lv24vsc-tunnel",
+	"win32MutexName": "lv24vsc",
+	"win32TunnelServiceMutex": "lv24vsc-tunnelservice",
+	"win32TunnelMutex": "lv24vsc-tunnel",
+	"win32DirName": "LV24 VSC",
+	"win32NameVersion": "LV24 VSC",
+	"win32RegValueName": "LV24VSC",
+	"win32ShellNameShort": "LV24 VSC",
+	"win32AppUserModelId": "by.lv24.vsc",
+	"win32x64AppId": "{{7B1A2F20-452E-4EBD-8165-149F38FC604C}",
+	"win32arm64AppId": "{{A9EB5A8A-1F8A-4B7C-A537-C19E789244FC}",
+	"win32x64UserAppId": "{{DCE0B641-8BC3-4D48-BB10-D72F265E58BA}",
+	"win32arm64UserAppId": "{{803A4165-D032-4808-A09D-598ED7F8EFD9}",
+	"darwinProfileUUID": "EE5DC57D-6448-4256-9EAD-7F4852E42B82",
+	"darwinProfilePayloadUUID": "30E72730-0657-4D9D-87AA-647A23645A41",
+	"licenseName": "Apache-2.0",
+	"licenseUrl": "https://github.com/LevapVeeskela/lv24-VSC/blob/main/LICENSE.txt",
+	"serverLicenseUrl": "https://github.com/LevapVeeskela/lv24-VSC/blob/main/LICENSE.txt",
+	"reportIssueUrl": "https://github.com/LevapVeeskela/lv24-VSC"
 }

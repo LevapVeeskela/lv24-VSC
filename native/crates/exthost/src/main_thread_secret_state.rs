@@ -1,6 +1,6 @@
 //! mainThreadSecretState.ts over the macOS Keychain. Upstream encrypts each secret with Electron safeStorage,
 //! whose key lives in the Keychain, and keeps it in application storage under `secret://<key>`. The port stores
-//! each secret as a generic password item instead: service `Code - OSS Secret Storage`, account the same
+//! each secret as a generic password item instead: service `LV24 VSC Secret Storage`, account the same
 //! `{"extensionId","key"}` key, so the Keychain encrypts it and no key handling is needed here. On Linux each
 //! secret is a Secret Service item with the same `service` and `account` attributes (keytar's layout), on Windows a
 //! Credential Manager credential (windows.rs).
@@ -27,7 +27,7 @@ use std::io::Error as KeychainError;
 #[cfg(target_os = "windows")]
 mod windows;
 
-const SERVICE: &str = "Code - OSS Secret Storage";
+const SERVICE: &str = "LV24 VSC Secret Storage";
 /// errSecItemNotFound.
 #[cfg(target_os = "macos")]
 const ITEM_NOT_FOUND: i32 = -25300;

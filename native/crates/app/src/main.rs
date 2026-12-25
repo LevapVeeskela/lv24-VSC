@@ -1214,11 +1214,11 @@ fn a_folder_is_remembered_by_its_uri() {
 }
 
 /// The APPLICATION_SHARED storage, `sharedStorage/state.vscdb` in `--shared-data-dir`, else in
-/// `~/.vscode-gpui-shared` as the reference keeps it in `~/<sharedDataFolderName>`.
+/// `~/.lv24vsc-shared` as the reference keeps it in `~/<sharedDataFolderName>`.
 fn open_shared_storage(shared_data: Option<PathBuf>) -> anyhow::Result<storage::Storage> {
     let shared_data = match shared_data {
         Some(dir) => dir,
-        None => home_dir().context("HOME or USERPROFILE is not set")?.join(".vscode-gpui-shared"),
+        None => home_dir().context("HOME or USERPROFILE is not set")?.join(".lv24vsc-shared"),
     };
     let dir = shared_data.join("sharedStorage");
     std::fs::create_dir_all(&dir)?;
@@ -1312,35 +1312,12 @@ fn prepare_user_data(override_dir: Option<&str>) -> anyhow::Result<PathBuf> {
         (None, Some(portable)) => portable.join("user-data"),
         (None, None) => {
             let home = home_dir().context("HOME or USERPROFILE is not set")?;
-            // Artur: all user data lives in ~/.rscode, product.json `dataFolderName`.
-            let dir = home.join(".rscode");
-            move_legacy_user_data(&home.join(".vsrustium"), &dir)?;
-            dir
+            // Artur: all user data lives in ~/.lv24vsc, product.json `dataFolderName`.
+            home.join(".lv24vsc")
         }
     };
     std::fs::create_dir_all(&dir).with_context(|| format!("creating {}", dir.display()))?;
     Ok(dir)
 }
 
-/// The data folder of VSRustium, the port's name before RSCode, becomes RSCode's on its first start.
-fn move_legacy_user_data(legacy: &Path, dir: &Path) -> anyhow::Result<()> {
-    if dir.exists() || !legacy.is_dir() {
-        return Ok(());
-    }
-    std::fs::rename(legacy, dir).with_context(|| format!("moving {} to {}", legacy.display(), dir.display()))
-}
-
-#[test]
-fn the_vsrustium_data_folder_moves_once_and_never_over_rscode_data() {
-    let home = std::env::temp_dir().join(format!("rscode-legacy-data-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&home);
-    let (legacy, dir) = (home.join(".vsrustium"), home.join(".rscode"));
-    std::fs::create_dir_all(legacy.join("User")).unwrap();
-    std::fs::write(legacy.join("User/settings.json"), "{}").unwrap();
-    move_legacy_user_data(&legacy, &dir).unwrap();
-    assert!(dir.join("User/settings.json").is_file() && !legacy.exists());
-    std::fs::create_dir_all(&legacy).unwrap();
-    move_legacy_user_data(&legacy, &dir).unwrap();
-    assert!(legacy.is_dir() && dir.join("User/settings.json").is_file());
-    std::fs::remove_dir_all(&home).unwrap();
-}
+// LV24 VSC moves no other editor's data folder (port/tools/lv24).

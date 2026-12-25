@@ -39,7 +39,7 @@ pub fn sources(home: &Path) -> Vec<Source> {
 fn sources_in(home: &Path, support: &Path) -> Vec<Source> {
     let source = |name, folder: &str, extensions: &str, shared: &str| Source { name, user_dir: support.join(folder).join("User"), extensions_dir: home.join(extensions).join("extensions"), shared_dir: home.join(shared) };
     // VSCodium keeps Code - OSS's sharedDataFolderName.
-    let all = [source("VS Code", "Code", ".vscode", ".vscode-shared"), source("Cursor", "Cursor", ".cursor", ".cursor-shared"), source("VSCodium", "VSCodium", ".vscode-oss", ".vscode-oss-shared")];
+    let all = [source("VS Code", "Code", ".vscode", ".vscode-shared"), source("Cursor", "Cursor", ".cursor", ".cursor-shared"), source("VSCodium", "VSCodium", ".vscode-oss", ".vscode-oss-shared"), Source { name: "RSCode", user_dir: home.join(".rscode/User"), extensions_dir: home.join(".rscode/extensions"), shared_dir: home.join(".vscode-gpui-shared") }];
     all.into_iter().filter(|source| source.user_dir.is_dir() || source.extensions_dir.is_dir()).collect()
 }
 

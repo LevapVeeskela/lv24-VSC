@@ -1,8 +1,8 @@
-RSCode 1.147.0
+LV24 VSC 1.147.0
 
-Usage: rscode [options] [paths...]
+Usage: lv24vsc [options] [paths...]
 
-To read from stdin, append '-' (e.g. 'ps aux | grep code | rscode -')
+To read from stdin, append '-' (e.g. 'ps aux | grep code | lv24vsc -')
 
 Options
   -d --diff <file> <file>                    Compare two files with each
