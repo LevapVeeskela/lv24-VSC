@@ -137,6 +137,7 @@ const updates: Place[] = [
 	cut(`${app}/update/install/tests.rs`, '    let requirement = r#"identifier "com.rokartur.vsrustium" and', '"com.example.other"), same);\n', '    // Neither an installed nor an offered bundle of another editor changes what is accepted.\n'),
 	text(`${app}/update/install/tests.rs`, '    let rscode = r#"identifier "com.rokartur.rscode" and anchor apple generic"#;\n    assert_eq!(accepted_identity("com.rokartur.rscode", rscode, "com.rokartur.vsrustium"), ("com.rokartur.rscode".to_owned(), rscode.to_owned()));', `    let own = r#"identifier "${bundle}" and anchor apple generic"#;\n    for candidate in ["com.rokartur.rscode", "com.rokartur.vsrustium", "${bundle}"] {\n        assert_eq!(accepted_identity("${bundle}", own, candidate), ("${bundle}".to_owned(), own.to_owned()));\n    }`),
 	text(`${app}/update/tests.rs`, 'Some("https://github.com/rokartur/rscode/releases/latest")', `Some("${product.downloadUrl}")`),
+	text(`${app}/update/tests.rs`, '"RSCodeSetup-bbbb.exe"', `"${name}Setup-bbbb.exe"`),
 ];
 
 const texts: Place[] = [
@@ -173,8 +174,10 @@ const tests: Place[] = [
 	every(`${app}/workbench/menubar/tests.rs`, 'RSCode', name),
 	text(`${app}/workbench/text_files/tests.rs`, '(in RSCode)', `(in ${name})`),
 	text(`${app}/diagnostics/tests.rs`, 'Version:          RSCode 1.', `Version:          ${name} 1.`),
+	text(`${app}/diagnostics/tests.rs`, '\\t    10\\trscode"', `\\t    10\\t${id}"`),
 	text(`${app}/workbench/trusted_publishers.rs`, '"RSCode has no control over', `"${name} has no control over`),
 	text(`${app}/workbench/release_notes.rs`, '>RSCode 1.148.0</h1>', `>${name} 1.148.0</h1>`),
+	text(`${app}/workbench/release_notes.rs`, '"# RSCode 1.148.0', `"# ${name} 1.148.0`),
 	text(`${exthost}/session.rs`, '["appName"], "RSCode"', `["appName"], "${name}"`),
 	text(`${exthost}/extension_management/tests.rs`, 'not compatible with RSCode', `not compatible with ${name}`),
 	text(`${exthost}/extension_validator/tests.rs`, 'not compatible with RSCode', `not compatible with ${name}`),
