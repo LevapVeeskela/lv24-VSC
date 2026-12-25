@@ -35,6 +35,7 @@ test('a branded package has nothing to report', () => {
 
 const foreignPlaces: [string, () => void, string][] = [
 	['the version resource', () => put('lv24vsc.exe', executable('', 'ProductName\0RSCode')), 'lv24vsc.exe (UTF-16): …'],
+	['a window behind megabytes of text', () => put('lv24vsc.exe', executable('', `${'a'.repeat(3_000_000)}\0RSCodeWebviewHost`)), 'RSCodeWebviewHost'],
 	['the channel of the second instance', () => put('lv24vsc.exe', executable('\\\\.\\pipe\\rscode-user-1')), 'pipe\\rscode-user'],
 	['the policies', () => put('lv24vsc.exe', executable('Software\\Policies\\Microsoft\\com.rokartur.rscode')), 'com.rokartur.rscode'],
 	['the data folder', () => put('lv24vsc.exe', executable('.rscode/argv.json')), '.rscode/argv.json'],

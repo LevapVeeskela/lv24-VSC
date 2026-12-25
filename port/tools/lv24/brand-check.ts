@@ -43,7 +43,17 @@ export function foreignNames(file: string, text: string, uses = new Map<Allowed,
 
 /** The texts of a binary: its bytes as they are, and its UTF-16 strings, which Windows shows. */
 export function binaryTexts(data: Buffer): string[] {
-	const wide = [...data.toString('latin1').matchAll(/(?:[\x20-\x7e]\0){5,}/g)].map(match => match[0].replaceAll('\0', ''));
+	// A loop, not a regular expression: on a large file one gives up without an error, and every name passes.
+	const wide = [];
+	for (let start = 0, at = 0; at < data.length; at = start) {
+		while (data[at] >= 0x20 && data[at] <= 0x7e && data[at + 1] === 0) {
+			at += 2;
+		}
+		if (at - start >= 10) {
+			wide.push(data.toString('utf16le', start, at));
+		}
+		start = Math.max(at, start + 1);
+	}
 	return [data.toString('latin1'), wide.join('\n')];
 }
 
