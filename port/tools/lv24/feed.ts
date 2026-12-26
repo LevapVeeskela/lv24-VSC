@@ -4,9 +4,10 @@
 //   editor.json      every package of the release, for the LV24 tray app: names only, no addresses
 // The feed is GitHub's: these files go on the release with the packages. This script checks, writes and prints the
 // command that publishes. It asks no server and publishes nothing. The same packages give the same bytes.
-// Usage: bun port/tools/lv24/feed.ts <packages> <feed> (--previous <editor.json of the last release> | --first)
+// Usage: bun port/tools/lv24/feed.ts <packages> <feed> (--previous <editor.json of the last release> | --first) [--mac-team <Team ID>]
 import { createReadStream, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 import brand from './brand.json';
 
 /** `IUpdate`, as port/tools/package/app-files.ts `writeFeedEntries` writes it. */
@@ -27,7 +28,8 @@ export interface EditorList {
 	version: string;
 	date: string;
 	commit: string;
-	files: { platform: string; name: string; size: number; sha256: string }[];
+	/** `team`: the Apple Team ID of a macOS package that is signed with a Developer ID. Without it the tray app does not install the package but leads to the page of the release. */
+	files: { platform: string; name: string; size: number; sha256: string; team?: string }[];
 }
 
 export interface Release {
@@ -49,6 +51,7 @@ const platforms: Record<string, (version: string) => string> = {
 };
 
 const tagOf = (version: string) => `v${version}`;
+const isMac = (platform: string) => platform.startsWith('darwin-');
 const isCount = (value: unknown) => Number.isSafeInteger(value) && (value as number) > 0;
 const isText = (value: unknown, form: RegExp) => typeof value === 'string' && form.test(value);
 
@@ -104,7 +107,7 @@ async function sha256Of(path: string): Promise<string> {
 }
 
 /** Reads and checks the folder `packages`; throws with everything that is wrong in it. */
-export async function releaseOf(packages: string, previous?: EditorList): Promise<Release> {
+export async function releaseOf(packages: string, previous?: EditorList, macTeam?: string): Promise<Release> {
 	const [problems, entries, files]: [string[], Map<string, Entry>, Map<string, number>] = [[], new Map(), new Map()];
 	for (const file of readdirSync(packages).sort()) {
 		const stat = lstatSync(join(packages, file));
@@ -146,9 +149,17 @@ export async function releaseOf(packages: string, previous?: EditorList): Promis
 		if (sha256 !== entry.sha256hash) {
 			problems.push(`${name}: SHA-256 ${sha256}, but ${platform}.json says ${entry.sha256hash}`);
 		}
-		list.push({ platform, name, size, sha256 });
+		const team = isMac(platform) ? macTeam : undefined;
+		const before = previous?.files.find(file => file.platform === platform)?.team;
+		if (before && before !== team) {
+			problems.push(`${name}: the published app is signed by ${before} and takes no update from ${team ?? 'a build without a Developer ID'}`);
+		}
+		list.push({ platform, name, size, sha256, ...(team && { team }) });
 	}
 	problems.push(...[...files.keys()].map(file => `${file} has no entry of its platform beside it, or does not belong here`));
+	if (macTeam !== undefined && !/^[A-Z0-9]{10}$/.test(macTeam)) {
+		problems.push(`${JSON.stringify(macTeam)} is not an Apple Team ID`);
+	}
 	const [version] = versions;
 	if (!version && !problems.length) {
 		problems.push('no packages');
@@ -211,19 +222,19 @@ export function workflowsOf(commit: string, checkout: string): string[] | undefi
 }
 
 if (import.meta.main) {
-	const args = process.argv.slice(2);
-	const first = args.includes('--first');
-	const at = args.indexOf('--previous');
-	const previous = at >= 0 ? args[at + 1] : undefined;
-	const [packages, folder, ...rest] = args.filter((arg, index) => arg !== '--first' && (at < 0 || (index !== at && index !== at + 1)));
 	try {
+		const { values, positionals: [packages, folder, ...rest] } = parseArgs({
+			allowPositionals: true,
+			options: { previous: { type: 'string' }, first: { type: 'boolean', default: false }, 'mac-team': { type: 'string' } },
+		});
+		const { previous, first, 'mac-team': macTeam } = values;
 		if (!packages || !folder || rest.length || first === !!previous) {
-			throw new Error(`Usage: bun port/tools/lv24/feed.ts <packages> <feed> (--previous <${listName} of the last release> | --first)\nThe list of the last release: gh release download --repo ${new URL(brand.repository).pathname.slice(1)} --pattern ${listName} --output previous.json`);
+			throw new Error(`Usage: bun port/tools/lv24/feed.ts <packages> <feed> (--previous <${listName} of the last release> | --first) [--mac-team <Team ID>]\nThe list of the last release: gh release download --repo ${new URL(brand.repository).pathname.slice(1)} --pattern ${listName} --output previous.json`);
 		}
 		if (!existsSync(packages)) {
 			throw new Error(`no folder ${packages}`);
 		}
-		const release = await releaseOf(packages, previous ? previousList(previous) : undefined);
+		const release = await releaseOf(packages, previous ? previousList(previous) : undefined, macTeam);
 		const { version, commit, files } = release.list;
 		const checkout = join(import.meta.dir, '../../..');
 		const workflows = workflowsOf(commit, checkout);
@@ -233,6 +244,9 @@ if (import.meta.main) {
 		writeFeed(folder, packages, release.feed);
 		files.forEach(file => console.log(`${file.sha256}  ${file.name}  ${file.size}`));
 		release.dropped.forEach(platform => console.log(`WARNING: ${platform} was in the last release and is not in this one: its users get no update`));
+		if (files.some(file => isMac(file.platform) && !file.team)) {
+			console.log('WARNING: no --mac-team, so the tray app sends the users of macOS to the page of the release instead of installing');
+		}
 		if (!workflows) {
 			console.log(`WARNING: this checkout does not know ${commit}. Publish only if it has no .github/workflows.`);
 		}

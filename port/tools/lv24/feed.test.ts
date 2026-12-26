@@ -102,6 +102,27 @@ test('a version that is not above the published one is refused', async () => {
 	expect((await releaseOf(packages, published('1.150.9.12'))).list.version).toBe('1.151.0.6');
 });
 
+test('only a macOS package names the team that signed it', async () => {
+	pack('darwin-arm64', zip);
+	pack('win32-x64-user', setup);
+
+	const { list } = await releaseOf(packages, published('1.151.0.5', 'darwin-arm64'), 'AB12CD34EF');
+
+	expect(list.files.map(file => file.team)).toEqual(['AB12CD34EF', undefined]);
+	for (const wrong of ['', 'ab12cd34ef', 'AB12CD34E', 'not set']) {
+		await expect(releaseOf(packages, undefined, wrong)).rejects.toThrow('is not an Apple Team ID');
+	}
+});
+
+test('a signed macOS app is not followed by an unsigned one or by one of another team', async () => {
+	pack('darwin-arm64', zip);
+	const previous = published('1.151.0.5', 'darwin-arm64');
+	previous.files[0].team = 'AB12CD34EF';
+	await expect(releaseOf(packages, previous)).rejects.toThrow('is signed by AB12CD34EF and takes no update from a build without a Developer ID');
+	await expect(releaseOf(packages, previous, 'ZZ12CD34EF')).rejects.toThrow('takes no update from ZZ12CD34EF');
+	expect((await releaseOf(packages, previous, 'AB12CD34EF')).list.files[0].team).toBe('AB12CD34EF');
+});
+
 test('versions are compared as numbers, and only whole ones', () => {
 	expect(isNewer('1.151.0.10', '1.151.0.9')).toBe(true);
 	expect(isNewer('1.151.0.9', '1.151.0.9')).toBe(false);
@@ -168,6 +189,9 @@ describe('the program', () => {
 		expect(readdirSync(join(root, 'feed')).sort()).toEqual(['darwin-arm64.json', 'editor.json']);
 		expect(stdout).toContain(`does not know ${commit}`);
 		expect(stdout).toContain('gh release create v1.151.0.6');
+		expect(stdout).toContain('no --mac-team');
+		expect(run('packages', 'feed', '--first', '--mac-team', 'AB12CD34EF').stdout).not.toContain('no --mac-team');
+		expect(readFileSync(join(root, 'feed/editor.json'), 'utf8')).toContain('"team": "AB12CD34EF"');
 	});
 
 	test('wants to know the last release or that there is none', () => {

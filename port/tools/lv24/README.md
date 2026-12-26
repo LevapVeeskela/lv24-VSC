@@ -71,6 +71,8 @@ Run the commands from the checkout root in Git Bash. The build itself needs the 
 
    The first release has no list before it: `--first` instead of `--previous`. The script asks no server and publishes nothing. It refuses a file that is not of this release, another hash or address than the packager wrote, and a version that is not above the published one: then raise `release` in `port/product.json` and build again.
 
+   macOS packages signed with a Developer ID need `--mac-team <Team ID>`: the list then names the team, and the tray app installs the package after it finds the same team in its signature. Without it people on macOS install by hand.
+
 8. Push the branch, then run the command that `feed.ts` printed. It puts the packages and the feed on one GitHub release and makes it the latest, which is where the installed apps look.
 
 The Rust tests know the new names too: `cargo test -p app -p config -p exthost --locked` in `native`. On Windows they need a `TEMP` with a lowercase drive letter (`d:\tmp`), as in upstream's `windows.yml`.
@@ -97,7 +99,7 @@ Commit the manifest only. The extension's folder is in `port/extensions/.gitigno
 - It neither moves nor reads the data of another editor by itself. The settings import of the first start offers RSCode beside VS Code, Cursor and VSCodium, and copies only after the user agrees.
 - A project's own folder is `.lv24vsc`, read after `.vscode`. `.rscode` in a project is not read.
 - Updates come from the GitHub releases of this repository. `updateUrl` in `brand.json` is the only place with the address; the upstream feed must not be set there: it would replace LV24 VSC with RSCode. Until the first release GitHub answers 404, which the app takes for "no update" and shows nothing.
-- `editor.json` on a release lists all its packages with size and SHA-256. The LV24 tray app reads it to install and update the editor: a macOS build without a Developer ID cannot update itself, because there is no Team ID to check an update against. Such a build says so when asked, and downloads nothing.
+- `editor.json` on a release lists all its packages with size and SHA-256. The LV24 tray app reads it to install and update the editor. A macOS build without a Developer ID is updated by hand, because there is no Team ID to check an update against: the editor and the tray app say so, download nothing and lead to the page of the release.
 - The branded branch has no `.github/workflows`: a push or a tag runs the workflows of the pushed commit, so a release branch and its tag start none. `port/tools/ci/docs-check.ts` misses those files there; run it on `main`. Never push an upstream tag to this repository: its commit still has the workflows. Commits to `main` end with `[skip ci]`.
 
 ## Names that stay
