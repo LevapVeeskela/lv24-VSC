@@ -3,7 +3,6 @@
 	"repository": "https://github.com/LevapVeeskela/lv24-VSC",
 	"secretStorageService": "LV24 VSC Secret Storage",
 	"proxyCredentialService": "LV24 VSC Proxy Credentials",
-	"updatesOffLabel": "Updates Are Off: No Update Feed Yet",
 	"product": {
 		"nameShort": "LV24 VSC",
 		"nameLong": "LV24 VSC",
@@ -13,7 +12,7 @@
 		"linuxDesktopName": "by.lv24.vsc",
 		"linuxIconName": "lv24vsc",
 		"urlProtocol": "lv24vsc",
-		"updateUrl": "",
+		"updateUrl": "https://github.com/LevapVeeskela/lv24-VSC/releases",
 		"downloadUrl": "https://github.com/LevapVeeskela/lv24-VSC/releases",
 		"releaseNotesUrl": "https://github.com/LevapVeeskela/lv24-VSC/releases"
 	},

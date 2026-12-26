@@ -39,7 +39,7 @@ const names: Place[] = [
 	{ kind: 'json', file: 'port/product.json', replace: product, add: identity },
 	text('NOTICE.txt', 'RSCode\nCopyright (c) 2026 - present Artur Rok\n', [
 		name,
-		`${name} is a modified version of RSCode (https://github.com/rokartur/rscode). Changed: the name, the icons, the identifiers and the data folders; the update feed is off; extensions are added. The changes are listed in port/tools/lv24/places.ts of ${repository}.`,
+		`${name} is a modified version of RSCode (https://github.com/rokartur/rscode). Changed: the name, the icons, the identifiers, the data folders and the update feed; extensions are added. The changes are listed in port/tools/lv24/places.ts of ${repository}.`,
 		`${name} is not affiliated with, endorsed by or sponsored by Microsoft Corporation or the authors of RSCode. "Visual Studio Code", "VS Code" and "RSCode" name the projects this one is derived from.`,
 		'',
 		'RSCode\nCopyright (c) 2026 - present Artur Rok\n',
@@ -126,14 +126,45 @@ const system: Place[] = [
 	every(`${exthost}/lib.rs`, 'Contents/MacOS/rscode', `Contents/MacOS/${id}`),
 ];
 
+const checkTeam = `/// What \`verify_signature\` would refuse after the download: an installed bundle signed ad hoc, without a Team ID, cannot
+/// vouch for any update. One without a signature is left to \`verify_signature\`.
+#[cfg(any(target_os = "macos", test))]
+pub fn check_team(installed: &Path) -> anyhow::Result<()> {
+    if matches!(signing_identity(installed), Ok((_, None))) {
+        bail!(
+            "{} is not signed with a Developer ID, so it does not update itself. Install the new version by hand from {}",
+            crate::product::name_long(),
+            crate::product::get("downloadUrl").as_str().unwrap_or_default()
+        );
+    }
+    Ok(())
+}
+
+`;
+
+const checkTeamTest = `#[cfg(target_os = "macos")]
+#[test]
+fn an_ad_hoc_signed_app_refuses_an_update_before_the_download() {
+    let app = bundle(&scratch("team"), "${bundle}");
+    assert!(check_team(&app).unwrap_err().to_string().contains("not signed with a Developer ID"));
+}
+
+#[test]
+fn an_app_without_a_signature_is_left_to_the_full_check() {
+    check_team(&app_with(&scratch("unsigned"), "Unsigned.app", "N")).unwrap();
+}
+
+`;
+
 const updates: Place[] = [
-	text(`${app}/workbench/menubar.rs`, '            State::Uninitialized | State::Disabled(_) |', `            State::Disabled(crate::update::DisablementReason::MissingConfiguration) => Some((main_label("miUpdatesOff", "${brand.updatesOffLabel}"), "update.checkForUpdate", false)),\n            State::Uninitialized | State::Disabled(_) |`),
-	text(`${app}/workbench/menubar/tests.rs`, '    assert_eq!(item(crate::update::State::Uninitialized, cx), "-",', `    assert_eq!(item(crate::update::State::Disabled(crate::update::DisablementReason::MissingConfiguration), cx), "${brand.updatesOffLabel}");\n    assert_eq!(item(crate::update::State::Uninitialized, cx), "-",`),
-	text(`${config}/src/registry.rs`, 'The updates are fetched from the GitHub releases of RSCode.', `${name} has no update feed yet: it does not check for updates, and this setting changes nothing.`),
+	text(`${config}/src/registry.rs`, 'The updates are fetched from the GitHub releases of RSCode.', `The updates are fetched from the GitHub releases of ${name}.`),
+	// A Mac build without a Developer ID can never verify an update (`verify_signature`). Without this it would download one every hour and throw it away.
+	text(`${app}/update.rs`, '    parse_feed(&url, status, &body, &config.build)\n}', `    let update = parse_feed(&url, status, &body, &config.build)?;\n    #[cfg(target_os = "macos")]\n    if update.is_some() {\n        install::check_team(&config.bundle)?;\n    }\n    Ok(update)\n}`),
+	text(`${app}/update/install.rs`, '/// `Identifier` and `TeamIdentifier` of `codesign -dv` (none for "not set").\n', `${checkTeam}/// \`Identifier\` and \`TeamIdentifier\` of \`codesign -dv\` (none for "not set").\n`),
+	text(`${app}/update/install/tests.rs`, '#[test]\nfn a_vsrustium_install_accepts_only_its_rscode_successor_from_the_same_team() {', `${checkTeamTest}#[test]\nfn no_other_bundle_id_is_accepted_as_a_successor() {`),
 	text(`${app}/update/install.rs`, '/// The bundle id the port shipped as VSRustium, and the one it ships as since it was renamed RSCode.', `/// ${name} has had one bundle id: no other one's successor is accepted.`),
 	text(`${app}/update/install.rs`, '("com.rokartur.vsrustium", "com.rokartur.rscode")', `("${bundle}", "${bundle}")`),
 	text(`${app}/update/install.rs`, 'the installed bundle\'s, except that a\n/// VSRustium install accepts its RSCode successor, still pinned to the same certificate and Team ID.', 'the installed bundle\'s, except for a\n/// renamed one (`RENAMED_BUNDLE_ID`), still pinned to the same certificate and Team ID.'),
-	text(`${app}/update/install/tests.rs`, 'fn a_vsrustium_install_accepts_only_its_rscode_successor_from_the_same_team() {', 'fn no_other_bundle_id_is_accepted_as_a_successor() {'),
 	cut(`${app}/update/install/tests.rs`, '    let requirement = r#"identifier "com.rokartur.vsrustium" and', '"com.example.other"), same);\n', '    // Neither an installed nor an offered bundle of another editor changes what is accepted.\n'),
 	text(`${app}/update/install/tests.rs`, '    let rscode = r#"identifier "com.rokartur.rscode" and anchor apple generic"#;\n    assert_eq!(accepted_identity("com.rokartur.rscode", rscode, "com.rokartur.vsrustium"), ("com.rokartur.rscode".to_owned(), rscode.to_owned()));', `    let own = r#"identifier "${bundle}" and anchor apple generic"#;\n    for candidate in ["com.rokartur.rscode", "com.rokartur.vsrustium", "${bundle}"] {\n        assert_eq!(accepted_identity("${bundle}", own, candidate), ("${bundle}".to_owned(), own.to_owned()));\n    }`),
 	text(`${app}/update/tests.rs`, 'Some("https://github.com/rokartur/rscode/releases/latest")', `Some("${product.downloadUrl}")`),
