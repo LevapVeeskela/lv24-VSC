@@ -37,6 +37,22 @@ test('ready extensions are installed, and a second run changes nothing', () => {
 	expect(install(options(entries))).toEqual({ installed: [], pending: [], unchanged: ['lv24-conductor', 'lv24-ferrum'] });
 });
 
+test('packing a built-in keeps its runtime files and leaves out native build output', () => {
+	const keep = ['build/index.js', 'build/Release/addon.node', 'build/Release/driver.DLL', 'prebuilds/win32-x64/addon.node', 'media/asset.obj'];
+	const drop = [
+		'build/config.gypi', 'build/addon.vcxproj', 'build/addon.vcxproj.filters', 'build/binding.sln',
+		'build/Release/obj/addon/win.obj', 'build/Release/obj/addon/compile.tlog', 'build/Release/obj/addon/addon.nativecodeanalysis.xml',
+		'build/Release/addon.iobj', 'build/Release/addon.lib', 'build/Release/addon.exp', 'build/Release/addon.ipdb',
+		'build/Release/addon.pdb', 'server/symbols.PDB',
+	];
+	for (const file of [...keep, ...drop]) {
+		put('built/lv24-conductor/' + file, 'content');
+	}
+	const entry = stub();
+	expect(Object.keys(entry.files).sort()).toEqual([...keep, 'package.json', 'dist/extension.js'].sort());
+	expect(install(options([entry])).installed).toEqual(['lv24-conductor']);
+});
+
 test('a newer build replaces the earlier one with everything in it', () => {
 	put('built/lv24-conductor/media/old.svg', '<svg/>');
 	install(options([stub()]));

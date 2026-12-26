@@ -122,6 +122,10 @@ describe('this repository', () => {
 		}
 		brandTree(root, { sweep: false });
 		expect(brandTree(root, { sweep: false }).changed).toEqual([]);
+		const packager = read('port/tools/package/app-files.ts');
+		expect(packager).toContain("import { nativeBuildFile } from '../lv24/native-build.ts'");
+		// The module tree, built-ins, fetched extensions and node-pty have separate copy filters.
+		expect(packager.match(/!nativeBuildFile\(source\)/g)).toHaveLength(4);
 		expect(JSON.parse(read('port/product.json'))).toMatchObject({ ...brand.product, ...brand.identity });
 		expect(read('NOTICE.txt')).toContain('not affiliated');
 		expect(read('NOTICE.txt')).toContain('Copyright (c) 2026 - present Artur Rok');

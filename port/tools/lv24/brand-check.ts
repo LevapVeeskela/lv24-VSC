@@ -7,6 +7,7 @@ import { Glob } from 'bun';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { allowed, foreign, foreignIds, type Allowed } from './brand-allowed.ts';
+import { nativeBuildFile } from './native-build.ts';
 import brand from './brand.json';
 
 const { product, identity, fileName } = brand;
@@ -115,6 +116,10 @@ export function checkPackage(root: string, script?: string, installer?: string):
 		problems.push(`no command bin/${id}.cmd`);
 	}
 	for (const file of files) {
+		if (nativeBuildFile(file)) {
+			problems.push(`${file}: native build file`);
+			continue;
+		}
 		problems.push(...foreignNames(`name of ${file}`, file));
 		const data = readFileSync(join(root, file));
 		if (file === executable || (/\.(exe|dll|node)$/.test(file) && !file.includes('/'))) {
@@ -142,6 +147,6 @@ if (import.meta.main) {
 	const script = readFileSync(join(import.meta.dir, '../windows/code.iss'), 'utf8');
 	const problems = checkPackage(resolve(folder), script, installer && resolve(installer));
 	problems.forEach(problem => console.error(problem));
-	console.log(problems.length ? `${problems.length} foreign or missing names` : `${resolve(folder)}: only ${name}`);
+	console.log(problems.length ? `${problems.length} package problems` : `${resolve(folder)}: only ${name}`);
 	process.exit(problems.length ? 1 : 0);
 }

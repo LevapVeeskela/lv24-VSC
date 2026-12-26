@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { allowed, foreignIds } from './brand-allowed.ts';
 import { checkInstallerScript, checkPackage } from './brand-check.ts';
+import { nativeBuildFile } from './native-build.ts';
 import brand from './brand.json';
 
 const { product, identity } = brand;
@@ -31,6 +32,24 @@ afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 test('a branded package has nothing to report', () => {
 	expect(checkPackage(root, installer())).toEqual([]);
+});
+
+test('Windows copies skip the object tree without dropping its sibling binaries', () => {
+	const root = 'node_modules\\@scope\\addon\\build\\';
+	expect(nativeBuildFile(root + 'Release\\obj')).toBe(true);
+	expect(nativeBuildFile(root + 'Debug\\obj\\logs\\state.tlog')).toBe(true);
+	expect(nativeBuildFile(root + 'addon.VCXPROJ')).toBe(true);
+	expect(nativeBuildFile(root + 'Release\\addon.node')).toBe(false);
+	expect(nativeBuildFile(root + 'Release\\driver.dll')).toBe(false);
+	expect(nativeBuildFile(root + 'Release\\objects.js')).toBe(false);
+});
+
+test('a native build file in a package is reported by name without exposing its contents', () => {
+	const file = 'resources/app/extensions/git/node_modules/@scope/addon/build/config.gypi';
+	put(file, 'local build information');
+	put('resources/app/node_modules/addon/build/Release/host.node', Buffer.from([0]));
+	put('resources/app/extensions/tool/server/driver.dll', Buffer.from([0]));
+	expect(checkPackage(root)).toEqual([`${file}: native build file`]);
 });
 
 const foreignPlaces: [string, () => void, string][] = [
