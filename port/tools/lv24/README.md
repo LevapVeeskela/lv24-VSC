@@ -11,6 +11,7 @@ LV24 VSC is RSCode under its own name, with our extensions built in. The fork ke
 | [brand-check.ts](brand-check.ts) | Looks for foreign names in a built package. The names that may stay are in [brand-allowed.ts](brand-allowed.ts), each with the reason. |
 | [extensions.json](extensions.json) | Our built-in extensions, pinned by the SHA-256 of their file list. |
 | [extensions.ts](extensions.ts) | Installs them into `port/extensions` from a local folder. |
+| [feed.ts](feed.ts) | Checks the packages of a release, writes its update feed and prints the command that publishes them. |
 | [trial](trial/tests/index.js) | Runs inside the built app: its names as an extension sees them, and our built-ins activate. |
 
 ## Make a release
@@ -61,6 +62,19 @@ Run the commands from the checkout root in Git Bash. The build itself needs the 
    FIXTURE=../../tools/lv24/trial bash port/tools/linux/smoke
    ```
 
+7. Make the update feed. Copy the packages of all platforms with the `<platform>.json` that each packager wrote beside them into one empty folder, and nothing else: no `-prerelease.json`, no disk image.
+
+   ```bash
+   gh release download --repo LevapVeeskela/lv24-VSC --pattern editor.json --output previous.json
+   bun port/tools/lv24/feed.ts <packages> <feed> --previous previous.json
+   ```
+
+   The first release has no list before it: `--first` instead of `--previous`. The script asks no server and publishes nothing. It refuses a file that is not of this release, another hash or address than the packager wrote, and a version that is not above the published one: then raise `release` in `port/product.json` and build again.
+
+   macOS packages signed with a Developer ID need `--mac-team <Team ID>`: the list then names the team, and the tray app installs the package after it finds the same team in its signature. Without it people on macOS install by hand.
+
+8. Push the branch, then run the command that `feed.ts` printed. It puts the packages and the feed on one GitHub release and makes it the latest, which is where the installed apps look.
+
 The Rust tests know the new names too: `cargo test -p app -p config -p exthost --locked` in `native`. On Windows they need a `TEMP` with a lowercase drive letter (`d:\tmp`), as in upstream's `windows.yml`.
 
 ## When a new release does not fit
@@ -84,7 +98,8 @@ Commit the manifest only. The extension's folder is in `port/extensions/.gitigno
 - LV24 VSC and RSCode run side by side: the data folder, the shared data, the channel between instances, the policies, the protocol, the stored secrets and the installer ids are its own.
 - It neither moves nor reads the data of another editor by itself. The settings import of the first start offers RSCode beside VS Code, Cursor and VSCodium, and copies only after the user agrees.
 - A project's own folder is `.lv24vsc`, read after `.vscode`. `.rscode` in a project is not read.
-- There is no update feed yet. `updateUrl` is empty, the app asks no server, and the menu shows "Updates Are Off: No Update Feed Yet". The upstream feed must not be set here: it would replace LV24 VSC with RSCode.
+- Updates come from the GitHub releases of this repository. `updateUrl` in `brand.json` is the only place with the address; the upstream feed must not be set there: it would replace LV24 VSC with RSCode. Until the first release GitHub answers 404, which the app takes for "no update" and shows nothing.
+- `editor.json` on a release lists all its packages with size and SHA-256. The LV24 tray app reads it to install and update the editor. A macOS build without a Developer ID is updated by hand, because there is no Team ID to check an update against: the editor and the tray app say so, download nothing and lead to the page of the release.
 - The branded branch has no `.github/workflows`: a push or a tag runs the workflows of the pushed commit, so a release branch and its tag start none. `port/tools/ci/docs-check.ts` misses those files there; run it on `main`. Never push an upstream tag to this repository: its commit still has the workflows. Commits to `main` end with `[skip ci]`.
 
 ## Names that stay

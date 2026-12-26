@@ -66,6 +66,18 @@ fn an_ad_hoc_signed_app_verifies_no_update() {
     assert!(error.to_string().contains("not signed with a Developer ID"), "{error:#}");
 }
 
+#[cfg(target_os = "macos")]
+#[test]
+fn an_ad_hoc_signed_app_refuses_an_update_before_the_download() {
+    let app = bundle(&scratch("team"), "by.lv24.vsc");
+    assert!(check_team(&app).unwrap_err().to_string().contains("not signed with a Developer ID"));
+}
+
+#[test]
+fn an_app_without_a_signature_is_left_to_the_full_check() {
+    check_team(&app_with(&scratch("unsigned"), "Unsigned.app", "N")).unwrap();
+}
+
 #[test]
 fn no_other_bundle_id_is_accepted_as_a_successor() {
     // Neither an installed nor an offered bundle of another editor changes what is accepted.

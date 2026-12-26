@@ -1,5 +1,5 @@
 LV24 VSC
-LV24 VSC is a modified version of RSCode (https://github.com/rokartur/rscode). Changed: the name, the icons, the identifiers and the data folders; the update feed is off; extensions are added. The changes are listed in port/tools/lv24/places.ts of https://github.com/LevapVeeskela/lv24-VSC.
+LV24 VSC is a modified version of RSCode (https://github.com/rokartur/rscode). Changed: the name, the icons, the identifiers, the data folders and the update feed; extensions are added. The changes are listed in port/tools/lv24/places.ts of https://github.com/LevapVeeskela/lv24-VSC.
 LV24 VSC is not affiliated with, endorsed by or sponsored by Microsoft Corporation or the authors of RSCode. "Visual Studio Code", "VS Code" and "RSCode" name the projects this one is derived from.
 
 RSCode

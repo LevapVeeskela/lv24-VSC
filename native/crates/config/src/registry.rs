@@ -192,7 +192,7 @@ impl Registry {
             "enum": ["latest", "pre-release"],
             "default": channel,
             "scope": 1,
-            "description": "Configure which releases you receive updates from. LV24 VSC has no update feed yet: it does not check for updates, and this setting changes nothing.",
+            "description": "Configure which releases you receive updates from. The updates are fetched from the GitHub releases of LV24 VSC.",
             "enumDescriptions": ["Receive only releases that are not marked as pre-release.", "Receive pre-releases too, and any newer release."],
             "tags": ["usesOnlineServices"],
             "section": { "id": "update", "title": "Update", "order": 15 },

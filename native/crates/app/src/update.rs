@@ -509,7 +509,12 @@ fn find_update(config: &Config, channel: &str) -> anyhow::Result<Option<Update>>
     if status != 200 {
         eprintln!("[update] {url} answered {status}: no update");
     }
-    parse_feed(&url, status, &body, &config.build)
+    let update = parse_feed(&url, status, &body, &config.build)?;
+    #[cfg(target_os = "macos")]
+    if update.is_some() {
+        install::check_team(&config.bundle)?;
+    }
+    Ok(update)
 }
 
 /// Downloads the zip into `<ShipIt>/update` with curl, reporting its progress, then verifies it

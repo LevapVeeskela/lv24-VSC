@@ -122,7 +122,7 @@ test('packing keeps what ships, and its hash does not depend on the checkout\'s 
 
 test('extensions.json is consistent, and none of its extensions can be committed here', () => {
 	const entries = pinned.extensions as Entry[];
-	expect(entries.map(({ name }) => name)).toEqual(['lv24-conductor', 'lv24-ferrum', 'lv24-store']);
+	expect(entries.map(({ name }) => name)).toEqual(['lv24-conductor', 'lv24-ferrum', 'lv24-models', 'lv24-store']);
 	const ignored = readFileSync(join(import.meta.dir, '../../extensions/.gitignore'), 'utf8').split(/\r?\n/);
 	for (const entry of entries) {
 		expect(ignored).toContain(`/${entry.name}/`);

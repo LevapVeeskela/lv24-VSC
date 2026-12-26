@@ -173,7 +173,6 @@ impl Workbench {
             State::AvailableForDownload { .. } => Some((main_label("miDownloadUpdate", "D&&ownload Available Update"), "update.downloadNow", true)),
             State::Downloading { .. } => Some((main_label("miDownloadingUpdate", "Downloading Update..."), "update.downloading", false)),
             State::Ready { .. } => Some((main_label("miRestartToUpdate", "Restart to &&Update"), "update.restartToUpdate", true)),
-            State::Disabled(crate::update::DisablementReason::MissingConfiguration) => Some((main_label("miUpdatesOff", "Updates Are Off: No Update Feed Yet"), "update.checkForUpdate", false)),
             State::Uninitialized | State::Disabled(_) | State::Downloaded { .. } | State::Restarting { .. } => None,
         };
         Menubar { menus, keybindings, recent, recent_workspaces, always_on_top, update_item }

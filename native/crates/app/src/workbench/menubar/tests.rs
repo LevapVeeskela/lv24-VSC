@@ -190,7 +190,6 @@ fn the_app_menu_shows_the_update_state_after_about(cx: &mut TestAppContext) {
     };
     assert_eq!(item(crate::update::State::Idle { error: None, not_available: false }, cx), "Check for Updates…");
     assert_eq!(item(crate::update::State::CheckingForUpdates { explicit: true }, cx), "Checking for Updates…");
-    assert_eq!(item(crate::update::State::Disabled(crate::update::DisablementReason::MissingConfiguration), cx), "Updates Are Off: No Update Feed Yet");
     assert_eq!(item(crate::update::State::Uninitialized, cx), "-", "no update item: a separator before Preferences");
 }
 

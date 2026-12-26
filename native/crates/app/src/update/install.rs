@@ -119,6 +119,20 @@ fn accepted_identity(identifier: &str, requirement: &str, candidate_identifier: 
     (new.to_owned(), requirement.replace(&format!("identifier \"{old}\""), &format!("identifier \"{new}\"")))
 }
 
+/// What `verify_signature` would refuse after the download: an installed bundle signed ad hoc, without a Team ID, cannot
+/// vouch for any update. One without a signature is left to `verify_signature`.
+#[cfg(any(target_os = "macos", test))]
+pub fn check_team(installed: &Path) -> anyhow::Result<()> {
+    if matches!(signing_identity(installed), Ok((_, None))) {
+        bail!(
+            "{} is not signed with a Developer ID, so it does not update itself. Install the new version by hand from {}",
+            crate::product::name_long(),
+            crate::product::get("downloadUrl").as_str().unwrap_or_default()
+        );
+    }
+    Ok(())
+}
+
 /// `Identifier` and `TeamIdentifier` of `codesign -dv` (none for "not set").
 fn signing_identity(bundle: &Path) -> anyhow::Result<(String, Option<String>)> {
     let details = run(Command::new("/usr/bin/codesign").args(["-dv", "--verbose=2"]).arg(bundle)).with_context(|| format!("{} is not signed", bundle.display()))?;
