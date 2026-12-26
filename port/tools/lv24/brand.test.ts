@@ -106,10 +106,13 @@ describe('a tree', () => {
 	});
 });
 
+/** These read the whole tree, which a busy disk makes slow. */
+const wholeTree = 60_000;
+
 describe('this repository', () => {
 	test('has every place, and no upstream name outside them', () => {
 		expect(() => brandTree(repository, { write: false })).not.toThrow();
-	});
+	}, wholeTree);
 
 	test('a second run changes nothing', () => {
 		for (const { file, since } of places) {
@@ -122,7 +125,7 @@ describe('this repository', () => {
 		expect(JSON.parse(read('port/product.json'))).toMatchObject({ ...brand.product, ...brand.identity });
 		expect(read('NOTICE.txt')).toContain('not affiliated');
 		expect(read('NOTICE.txt')).toContain('Copyright (c) 2026 - present Artur Rok');
-	});
+	}, wholeTree);
 });
 
 test('four installer ids, all different, none of them upstream\'s', () => {
