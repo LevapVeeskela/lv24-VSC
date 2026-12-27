@@ -3,18 +3,18 @@
 		{
 			"name": "lv24-conductor",
 			"publisher": "lv24",
-			"version": "0.2.0",
+			"version": "0.2.1",
 			"source": "lv24-conductor",
-			"sha256": "d556ed1caf44aa27e1c6047d45e9760fe1df3d61f82a99bf383ce67529d8f914",
+			"sha256": "27fcc4ed2ec37c109c3fca2b405dcc58ee19495284eec15d8e3cabbd81fa8795",
 			"files": {
 				"LICENSE": "b5da30d3cf6d6eaebdf9c11106e2af4a6d887fdf268f34d6111b42e462a85835",
 				"THIRD_PARTY_NOTICES.md": "bbb93dd8aa49e25b8661526de094c3a32a803ee9995c91bc447b75825d5f71eb",
-				"dist/extension.cjs": "e8710622396f2e0c5f219a22e8c0d21f5e109eb748c66c0cd707f41c7dc6d296",
+				"dist/extension.cjs": "eb10d3a87c89cb1f62bbe102d464297ee6b550d83573e62549fc5d532299fbbb",
 				"dist/webview.css": "bad19e59dd5f4cbd9792b7b7425b2932f143318220254797fb59ad825e46c01b",
-				"dist/webview.js": "b01588288e2e3df81ed0fa0d1de891a29917580460eea017e23ac711c9b6f279",
+				"dist/webview.js": "bd830550062249729073c919f2fc69ec79f2bfd8858aa01fdfbc89a5ed38b141",
 				"media/icon.png": "6dffe8f86b26d25b68360f4b256a183f1f839151133d0a73dee27c250b2003ca",
 				"media/lv24.svg": "395dae707d0d53980eeee3651897ae6a0e899d52fb524500a025de968b7c49da",
-				"package.json": "fd5b058c98d86da81e81c3049cf3e61fb8af45a85963676cc488ea57c49ff94a",
+				"package.json": "bebb8851b67867af30ef0d59e9afc6a7dd83db4c4e439ceda8fb810f4a3ea857",
 				"package.nls.json": "50a6048c903edd5639bef5a682a008ad3a142fdd6a175ee086fd6d19a55cfa27",
 				"package.nls.ru.json": "40609cc34a51d8b925ca26bb4ca969e3aa570f1b21ff3990ffba1c4fba504465",
 				"package.nls.zh-cn.json": "ea720bed10a987b5b0f47ff810b508b1431c19e8ca4a1f97b28180d12738111e"
