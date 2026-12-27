@@ -3,18 +3,18 @@
 		{
 			"name": "lv24-conductor",
 			"publisher": "lv24",
-			"version": "0.1.0",
+			"version": "0.2.0",
 			"source": "lv24-conductor",
-			"sha256": "dfeee5c3b6d62f8a0c67a4117a2c68c19aa7bb341e437a8c38fe8923e3feb965",
+			"sha256": "d556ed1caf44aa27e1c6047d45e9760fe1df3d61f82a99bf383ce67529d8f914",
 			"files": {
 				"LICENSE": "b5da30d3cf6d6eaebdf9c11106e2af4a6d887fdf268f34d6111b42e462a85835",
 				"THIRD_PARTY_NOTICES.md": "bbb93dd8aa49e25b8661526de094c3a32a803ee9995c91bc447b75825d5f71eb",
-				"dist/extension.cjs": "86b2f7f01591463a9828db8ebffe90d83a8f403815bcd6f984447db63ede5c8c",
-				"dist/webview.css": "fdfc705b570450bd49b5b2eff9995494759ebd90b693aa861640c6e78f50cb01",
-				"dist/webview.js": "064d648c9a162871e2eef89bd122b976de2c617363af249cca6012adef155040",
+				"dist/extension.cjs": "e8710622396f2e0c5f219a22e8c0d21f5e109eb748c66c0cd707f41c7dc6d296",
+				"dist/webview.css": "bad19e59dd5f4cbd9792b7b7425b2932f143318220254797fb59ad825e46c01b",
+				"dist/webview.js": "b01588288e2e3df81ed0fa0d1de891a29917580460eea017e23ac711c9b6f279",
 				"media/icon.png": "6dffe8f86b26d25b68360f4b256a183f1f839151133d0a73dee27c250b2003ca",
 				"media/lv24.svg": "395dae707d0d53980eeee3651897ae6a0e899d52fb524500a025de968b7c49da",
-				"package.json": "ec975886670cd044b1bea202afc45b30fb46b31333b812ed23217ff13d2f7ba0",
+				"package.json": "fd5b058c98d86da81e81c3049cf3e61fb8af45a85963676cc488ea57c49ff94a",
 				"package.nls.json": "50a6048c903edd5639bef5a682a008ad3a142fdd6a175ee086fd6d19a55cfa27",
 				"package.nls.ru.json": "40609cc34a51d8b925ca26bb4ca969e3aa570f1b21ff3990ffba1c4fba504465",
 				"package.nls.zh-cn.json": "ea720bed10a987b5b0f47ff810b508b1431c19e8ca4a1f97b28180d12738111e"
@@ -38,17 +38,17 @@
 		{
 			"name": "lv24-models",
 			"publisher": "lv24",
-			"version": "0.1.0",
+			"version": "0.1.1",
 			"source": "lv24-models",
-			"sha256": "1152ce661d05428fc9556f7438eeb0c3f7bde6dc6f4d795b37754955065b2eb3",
+			"sha256": "a6509b724a65aa17fa3a60c503948cfd898af6f003263162952f09ec71fc8bd4",
 			"files": {
 				"LICENSE": "b5da30d3cf6d6eaebdf9c11106e2af4a6d887fdf268f34d6111b42e462a85835",
 				"THIRD_PARTY_NOTICES.md": "bbb93dd8aa49e25b8661526de094c3a32a803ee9995c91bc447b75825d5f71eb",
-				"dist/extension.cjs": "9091db3a406d4b455478f60baf2cdc315ac95037f67525b1a3ae3f244cb4b713",
-				"dist/webview.css": "d84f2fd49057742994978d19577879d323b07ca94adc73b75f9178d89e27a03a",
-				"dist/webview.js": "71be0ed17f133d382811e56994fb0ed49b8ee75ae17764a680066ede1e5c478e",
+				"dist/extension.cjs": "42817ae9dddee66c6464f066ad4df75c51d889a7db7f560bd55636ef0b0aa936",
+				"dist/webview.css": "7ae0e26532de746d5200d88fb8546ba5cee5bbf3835a4355a71a3f069d770cc1",
+				"dist/webview.js": "03883ace5a1874455f2ddb58fc6536a062578ce0e7e6c4d8c4ec25c31fbed4a2",
 				"media/icon.png": "6dffe8f86b26d25b68360f4b256a183f1f839151133d0a73dee27c250b2003ca",
-				"package.json": "ff2affaaeb6a1edb401995b8d491383df2910dd9244321d3b8ab885f4be100d4",
+				"package.json": "15b17e12edaf958cf38aab4b67895eafa81da5da3c926f05cf11210347c07f4c",
 				"package.nls.json": "775def65a648a554a4fc1ea0f9424e8c05ff5fdecf8f1f7c09d3ad033e727a92",
 				"package.nls.ru.json": "1b2ac21a35deb320e44127666bd109f54ad9ae6989cb5e8f3696e0444b5c9fe5",
 				"package.nls.zh-cn.json": "dd03e093e88e24bd4a0fd036b31ce61a0d84b4f20eb16d270e10bae90957ff33"
@@ -57,13 +57,16 @@
 		{
 			"name": "lv24-store",
 			"publisher": "lv24",
-			"version": "0.1.1",
+			"version": "0.1.2",
 			"source": "lv24-store",
-			"sha256": "21bdaf120685bf9ec65faecedff9801baea93e8e1d101b51789d0d476402f9c2",
+			"sha256": "439f176c9a7b1408988683d98624cc5c1d80aa282386f19d9b4c616c391bf96e",
 			"files": {
 				"LICENSE": "527e02e4827afbf9055970ca1acf32c7ca50949730e73438fafd6f25f2bb6dec",
-				"dist/extension.js": "9b381f4d2172bbe968dba117677396c89ac141e217786c79b1d7e52513856942",
-				"package.json": "c4f3cd01295c01454bf8aa82810fa741447fdc9a2b6e37122e1e8ebcc73a554d"
+				"dist/extension.js": "e9f1510f78f35012794a41d2efc7e39643845f92b5c690c3fd51e60d2ed29c91",
+				"package.json": "72dd1a7869b4ed6a192f31336b1e6f2c7c81e5a79252c3c4a47115344cec303c",
+				"package.nls.json": "9fc3287008948d283ef12c6ebc0d13c69c91dbd15959b845318031c9e22c2daf",
+				"package.nls.ru.json": "f2cc3eda06c9d29a52b6a843931904ab3a70322bdff4794f216a52661ba350f9",
+				"package.nls.zh-cn.json": "4fbcb447a1ef954ee4287b2046f82ea0cb28f0b05d73993422c9c3a413d32273"
 			}
 		}
 	]
