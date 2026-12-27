@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative, sep } from 'node:path';
 import { inertPackages, packageDirs, portBuiltins, shippedBuiltins, shipsFetchedFile, treeSitterLanguages } from './shipped-files.ts';
 import { copyTsrs } from '../tsrs/package.ts';
+import { nativeBuildFile } from '../lv24/native-build.ts';
 import { vscodeSrc } from '../lib/vscode-src.ts';
 
 const root = join(import.meta.dir, '../../..');
@@ -60,7 +61,7 @@ export async function copyAppFiles(app: string, extensionsDir: string, platform:
 	const gypIntermediates = /[/\\]build[/\\]Release[/\\](obj\.target|\.deps)([/\\]|$)/;
 	// node-gyp-build's prebuilds of other targets, which package-windows refuses as foreign binaries.
 	const otherPrebuild = new RegExp(`[/\\\\]prebuilds[/\\\\](?!${platform}-${arch}([/\\\\]|$))[^/\\\\]+`);
-	const shipped = (source: string) => !otherPlatform.test(source) && !gypIntermediates.test(source) && (platform !== 'win32' || !otherPrebuild.test(source));
+	const shipped = (source: string) => !nativeBuildFile(source) && !otherPlatform.test(source) && !gypIntermediates.test(source) && (platform !== 'win32' || !otherPrebuild.test(source));
 	// The packages `names` resolved from `source` and their dependencies, reachable from `root`'s node_modules;
 	// returns name -> copied path.
 	const install = (source: string, names: string[], root: string) => {
@@ -121,14 +122,14 @@ export async function copyAppFiles(app: string, extensionsDir: string, platform:
 	const skipped = /(^|[/\\])(src|test|tests|node_modules|\.vscode)([/\\]|$)|\.(ts|map)$/;
 	for (const extension of shippedBuiltins(extensionsDir)) {
 		const target = join(app, 'extensions', basename(extension));
-		cpSync(extension, target, { recursive: true, filter: source => !skipped.test(relative(extension, source)) });
+		cpSync(extension, target, { recursive: true, filter: source => !nativeBuildFile(source) && !skipped.test(relative(extension, source)) });
 		for (const dir of packageDirs(target)) {
 			linkLoadedDependencies(join(extension, dir), join(target, dir));
 		}
 	}
 	// The Open VSX ones ship their bundled node_modules.
 	for (const extension of portBuiltins(`${platform}-${arch}`)) {
-		cpSync(extension, join(app, 'extensions', basename(extension)), { recursive: true, filter: source => shipsFetchedFile(source, `${platform}-${arch}`) });
+		cpSync(extension, join(app, 'extensions', basename(extension)), { recursive: true, filter: source => !nativeBuildFile(source) && shipsFetchedFile(source, `${platform}-${arch}`) });
 	}
 	for (const patch of new Bun.Glob('port/patches/extensions-*.patch').scanSync(root)) {
 		await Bun.$`patch -s -p1 -d ${app} -i ${join(root, patch)}`;
@@ -145,7 +146,7 @@ export async function copyAppFiles(app: string, extensionsDir: string, platform:
 	install(vscodeSrc, hostPackages, app);
 	// Extensions such as swiftlang.swift-vscode load node-pty from <appRoot>/node_modules, where VS Code ships it; the port
 	// ships its own on Bun's pseudo-terminal (port/node-pty, rscode#1256).
-	cpSync(join(root, 'port/node-pty'), join(app, 'node_modules/node-pty'), { recursive: true, filter: source => !source.endsWith('.test.ts') });
+	cpSync(join(root, 'port/node-pty'), join(app, 'node_modules/node-pty'), { recursive: true, filter: source => !nativeBuildFile(source) && !source.endsWith('.test.ts') });
 	// The encoding guess worker (encoding_guess/worker.mjs, embedded in the binary) loads these from the app's
 	// node_modules; upstream's notices come from its build, so their licenses are appended to the shipped copy.
 	const guessPackages = ['jschardet', '@vscode/iconv-lite-umd'];

@@ -8,6 +8,7 @@ LV24 VSC is RSCode under its own name, with our extensions built in. The fork ke
 | [places.ts](places.ts) | Every place in the sources where RSCode's identity is written, and what stands there instead. Also the upstream names that stay, each with the reason. |
 | [assets](assets) | Our icons and installer images. `letterpress.svg` is the mark in one fill, the `.icon` folders are Icon Composer documents. |
 | [brand.ts](brand.ts) | Applies the places to a tree. |
+| [native-build.ts](native-build.ts) | Identifies native build files for the packager, built-in extension pins and the package check. |
 | [brand-check.ts](brand-check.ts) | Looks for foreign names in a built package. The names that may stay are in [brand-allowed.ts](brand-allowed.ts), each with the reason. |
 | [extensions.json](extensions.json) | Our built-in extensions, pinned by the SHA-256 of their file list. |
 | [extensions.ts](extensions.ts) | Installs them into `port/extensions` from a local folder. |
@@ -26,6 +27,8 @@ Run the commands from the checkout root in Git Bash. The build itself needs the 
    ```
 
 2. Brand the tree. A second run changes nothing.
+
+   This also patches the tag's copy filters in `port/tools/package/app-files.ts`. Native build projects, generated configuration, object directories, linker output and debug symbols can contain local paths. The packager skips these files when copying dependencies, built-in and downloaded extensions, and `node-pty`. Runtime files such as `build/Release/*.node`, DLLs and JavaScript under `build` still ship.
 
    ```bash
    bun port/tools/lv24/brand.ts
@@ -54,6 +57,8 @@ Run the commands from the checkout root in Git Bash. The build itself needs the 
    ```
 
 6. Try the package.
+
+   A `native build file` error means a copy step left a build artifact in the output. The check reports its relative path without reading its contents. Fix the copy step in `places.ts` and rebuild before publishing.
 
    ```bash
    bun port/tools/lv24/brand-check.ts native/target/LV24VSC-win32-x64 native/target/LV24VSCUserSetup-x64-<version>.exe

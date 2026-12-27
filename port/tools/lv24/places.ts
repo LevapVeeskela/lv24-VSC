@@ -298,12 +298,22 @@ const images: Place[] = [
 	...['AppIcon', 'AppIconBars', 'AppIconBarsCream'].map(icon => copy(`${icon}.icon`, `port/${icon}.icon`)),
 ];
 
+// A release takes only port/tools/lv24 from this branch. Apply these to the tag's own packager.
+const appFiles = 'port/tools/package/app-files.ts';
+const packager: Place[] = [
+	text(appFiles, "import { vscodeSrc }", "import { nativeBuildFile } from '../lv24/native-build.ts';\nimport { vscodeSrc }"),
+	text(appFiles, 'const shipped = (source: string) => !otherPlatform.test(source)', 'const shipped = (source: string) => !nativeBuildFile(source) && !otherPlatform.test(source)'),
+	text(appFiles, 'filter: source => !skipped.test(', 'filter: source => !nativeBuildFile(source) && !skipped.test('),
+	text(appFiles, 'filter: source => shipsFetchedFile(', 'filter: source => !nativeBuildFile(source) && shipsFetchedFile('),
+	text(appFiles, "filter: source => !source.endsWith('.test.ts')", "filter: source => !nativeBuildFile(source) && !source.endsWith('.test.ts')"),
+];
+
 const workflows: Place[] = [
 	// They run upstream's release on push, tag and schedule. A tag runs the files it holds, so without them it runs nothing.
 	{ kind: 'remove', file: '.github/workflows' },
 ];
 
-export const places: Place[] = [...names, ...dataFolders, ...settingsImport, ...system, ...updates, ...texts, ...tests, ...windows, ...linux, ...macos, ...images, ...workflows];
+export const places: Place[] = [...names, ...dataFolders, ...settingsImport, ...system, ...updates, ...texts, ...tests, ...windows, ...linux, ...macos, ...images, ...packager, ...workflows];
 
 /** What a package is made of. brand.ts looks here for upstream names the list above missed. */
 export const shipped = [

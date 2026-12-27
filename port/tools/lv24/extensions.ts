@@ -7,6 +7,7 @@
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { nativeBuildFile } from './native-build.ts';
 
 export interface Pinned {
 	name: string;
@@ -25,7 +26,7 @@ const manifestFile = join(import.meta.dir, 'extensions.json');
 const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
 const safeName = /^[a-z0-9][a-z0-9-]*$/;
 // app-files.ts `skipped` leaves these out of a package, so an extension that needs them breaks only once installed.
-const notPackaged = /(^|\/)(src|test|tests|node_modules|\.vscode)(\/|$)|\.(ts|map)$/;
+const notPackaged = (path: string) => /(^|\/)(src|test|tests|node_modules|\.vscode)(\/|$)|\.(ts|map)$/.test(path) || nativeBuildFile(path);
 
 /** Every file under `folder`, by path from it. A link could lead out of the checked folder. */
 function filesOf(folder: string, prefix = ''): string[] {
@@ -140,7 +141,7 @@ export function install({ tree, ready, upstream, entries, allowPending = false }
 					throw new Error(`the name is taken by ${other}`);
 				}
 			}
-			const unpackaged = Object.keys(entry.files).filter(path => notPackaged.test(path));
+			const unpackaged = Object.keys(entry.files).filter(notPackaged);
 			if (unpackaged.length) {
 				throw new Error(`the packager leaves out ${unpackaged.join(', ')}`);
 			}
@@ -178,7 +179,7 @@ export function pack(extension: string, ready: string): Pinned {
 		throw new Error(`${target} is not an earlier ${name}`);
 	}
 	rmSync(target, { recursive: true, force: true });
-	for (const path of filesOf(extension).filter(path => !notPackaged.test(path))) {
+	for (const path of filesOf(extension).filter(path => !notPackaged(path))) {
 		mkdirSync(join(target, path, '..'), { recursive: true });
 		const data = readFileSync(join(extension, path));
 		// A Windows checkout turns LF into CRLF: the hash must not depend on where the extension was built.
