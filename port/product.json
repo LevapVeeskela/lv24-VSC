@@ -10,7 +10,7 @@
 	"updateUrl": "https://github.com/LevapVeeskela/lv24-VSC/releases",
 	"downloadUrl": "https://github.com/LevapVeeskela/lv24-VSC/releases",
 	"releaseNotesUrl": "https://github.com/LevapVeeskela/lv24-VSC/releases",
-	"release": 9,
+	"release": 10,
 	"extensionEnabledApiProposals": {
 		"mrleemurray.theme-2026": [
 			"css"
